@@ -36,6 +36,32 @@ class Config:
     # --- Modèle de langage --------------------------------------------------
     ANTHROPIC_API_KEY: str = os.getenv("ANTHROPIC_API_KEY", "").strip()
     ANTHROPIC_MODEL: str = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-6")
+
+    # OpenRouter : API compatible OpenAI (openrouter.ai), clée sk-or-v1-...
+    OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "").strip()
+    # Modèle principal : rapide et fiable, bon en français.
+    OPENROUTER_MODEL: str = os.getenv(
+        "OPENROUTER_MODEL", "nvidia/nemotron-3.5-lightning:free"
+    )
+    OPENROUTER_BASE_URL: str = os.getenv(
+        "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"
+    ).rstrip("/")
+    # Repli automatique si le modèle principal est saturé (429) ou injoignable.
+    OPENROUTER_FALLBACK_MODELS: list[str] = _as_list(
+        os.getenv(
+            "OPENROUTER_FALLBACK_MODELS",
+            "google/gemma-4-31b-it:free,"
+            "google/gemma-4-26b-a4b-it:free,"
+            "baidu/ernie-5.5-flash-preview:free",
+        )
+    )
+
+    # Détection auto : anthropic si clé Anthropic, sinon openrouter si clé OR.
+    _provider = os.getenv("LLM_PROVIDER", "auto").strip().lower()
+    if _provider not in ("auto", "anthropic", "openrouter"):
+        _provider = "auto"
+    LLM_PROVIDER: str = _provider
+
     LLM_MODE: str = os.getenv("LLM_MODE", "auto").strip().lower()
     LLM_MAX_TOKENS: int = int(os.getenv("LLM_MAX_TOKENS", "4096"))
 

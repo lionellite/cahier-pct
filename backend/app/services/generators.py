@@ -15,7 +15,8 @@ from .llm import LLMService
 MOCK_NOTICE = (
     "> **Mode démonstration.** Aucune clé API n'est configurée : le contenu ci-dessous "
     "est un extrait brut du corpus, pas une réponse générée. Renseignez "
-    "`ANTHROPIC_API_KEY` dans `.env` pour activer la génération."
+    "`ANTHROPIC_API_KEY` ou `OPENROUTER_API_KEY` dans `.env` pour activer la "
+    "génération."
 )
 
 
@@ -248,7 +249,7 @@ def generate_fiche(
                 "## 3. À compléter en mode live",
                 "Les sections objectifs, déroulement, matériel et évaluation sont "
                 "produites par le modèle à partir de ces extraits. Configurez "
-                "`ANTHROPIC_API_KEY` pour générer la fiche complète.",
+                "`ANTHROPIC_API_KEY` ou `OPENROUTER_API_KEY` pour générer la fiche complète.",
             ]
         )
         usage = {}
@@ -315,8 +316,8 @@ def generate_exercices(
                 *(_mock_extract_section(extract) for extract in extracts),
                 "## C. À compléter en mode live",
                 "Les énoncés et la grille de correction sont produits par le modèle "
-                "à partir de ces extraits. Configurez `ANTHROPIC_API_KEY` pour "
-                "générer l'évaluation complète.",
+                "à partir de ces extraits. Configurez `ANTHROPIC_API_KEY` ou "
+                "`OPENROUTER_API_KEY` pour générer l'évaluation complète.",
             ]
         )
         usage = {}
